@@ -101,13 +101,12 @@ function checkSinglePath(
             $path
         ),
         'phpmd' => sprintf(
-            "php -d 'error_reporting=E_ALL&~E_NOTICE&~E_DEPRECATED' vendor/bin/phpmd %s text phpmd.xml",
+            "php -d 'error_reporting=E_ALL&~E_NOTICE&~E_DEPRECATED' vendor/bin/phpmd %s --format text --ruleset phpmd.xml",
             $path,
         ),
         'phpmd-tests' => sprintf(
-            "php -d 'error_reporting=E_ALL&~E_NOTICE&~E_DEPRECATED' vendor/bin/phpmd %s %s text phpmd-tests.xml",
+            "php -d 'error_reporting=E_ALL&~E_NOTICE&~E_DEPRECATED' vendor/bin/phpmd %s --format text --ruleset phpmd-tests.xml",
             $path,
-            $config->colorized ? '--color' : ''
         ),
         'phpstan' => sprintf(
             'vendor/bin/phpstan %s %s %s --memory-limit=-1 --configuration=%s analyze %s',
