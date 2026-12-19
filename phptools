@@ -101,9 +101,8 @@ function checkSinglePath(
             $path
         ),
         'phpmd' => sprintf(
-            "php -d 'error_reporting=E_ALL&~E_NOTICE&~E_DEPRECATED' vendor/bin/phpmd %s %s text phpmd.xml",
+            "php -d 'error_reporting=E_ALL&~E_NOTICE&~E_DEPRECATED' vendor/bin/phpmd %s text phpmd.xml",
             $path,
-            $config->colorized ? '--color' : ''
         ),
         'phpmd-tests' => sprintf(
             "php -d 'error_reporting=E_ALL&~E_NOTICE&~E_DEPRECATED' vendor/bin/phpmd %s %s text phpmd-tests.xml",

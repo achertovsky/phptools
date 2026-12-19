@@ -10,3 +10,4 @@ infection.json5
 vendor/
 composer.lock
 /phptools.php
+.php-cs-fixer.cache
