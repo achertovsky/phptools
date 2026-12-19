@@ -1,6 +1,6 @@
 {
     "name": "achertovsky/phptools",
-    "version": "0.8.6",
+    "version": "0.8.7",
     "license": "MIT",
     "type": "library",
     "require": {
@@ -11,7 +11,7 @@
         "povils/phpmnd": "^3.5",
         "achertovsky/phpdrc": "^0.3.1",
         "phpunit/phpunit": "^13",
-        "infection/infection": "^0.36"
+        "infection/infection": "^0.35"
     },
     "bin": [
         "phpcpdrun",
