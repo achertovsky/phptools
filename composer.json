@@ -1,13 +1,13 @@
 {
     "name": "achertovsky/phptools",
-    "version": "0.8.2",
+    "version": "0.8.3",
     "license": "MIT",
     "type": "library",
     "require": {
         "php": "^8.0",
         "squizlabs/php_codesniffer": "^3.0",
         "phpstan/phpstan": "^2.0",
-        "phpmd/phpmd": "^2.0",
+        "phpmd/phpmd": "^3.0",
         "povils/phpmnd": "^3.5",
         "achertovsky/phpdrc": "^0.3.1",
         "phpunit/phpunit": "^13",
