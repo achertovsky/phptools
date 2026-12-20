@@ -4,4 +4,6 @@ return [
     'binDir' => './',
     'runinfection' => false,
     'infectionMemoryLimit' => '128M',
+    'infectionThreads' => '1',
+    'infectionVerbose' => true,
 ];

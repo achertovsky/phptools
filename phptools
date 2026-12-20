@@ -13,6 +13,7 @@ class Config
     public string $binDir = 'vendor/bin/';
     public bool $runinfection = true;
     public string $infectionMemoryLimit = '128M';
+    public bool $infectionVerbose = true;
     public string $infectionThreads = '1';
 
     public function setConfig(array $config): void
@@ -31,6 +32,9 @@ class Config
         }
         if (isset($config['infectionThreads'])) {
             $this->infectionThreads = $config['infectionThreads'];
+        }
+        if (isset($config['infectionVerbose'])) {
+            $this->infectionVerbose = $config['infectionVerbose'];
         }
     }
 }
@@ -132,8 +136,9 @@ function checkSinglePath(
         ),
         'infection' => sprintf(
             sprintf(
-                'php -d memory_limit=%s vendor/bin/infection --threads=%s',
+                'php -d memory_limit=%s vendor/bin/infection %s --threads=%s',
                 $config->infectionMemoryLimit,
+                $config->infectionVerbose ? '--verbose' : '',
                 $config->infectionThreads
             )
         ),
