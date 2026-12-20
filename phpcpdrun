@@ -26,6 +26,15 @@ $binDir = $config['binDir'] ?? 'vendor/bin/';
 $command = "{$binDir}phpcpd $exclude $fuzzy --min-lines=$minLines --min-tokens=$minTokens " . $argv[1];
 
 exec($command, $output);
+$expectedLine = "No code clones found.";
+$foundExpectedLine = false;
 foreach ($output as $line) {
     echo $line . PHP_EOL;
+    if (strpos($line, $expectedLine) !== false) {
+        $foundExpectedLine = true;
+    }
 }
+
+$statusCode = $foundExpectedLine ? 0 : 1;
+
+exit($statusCode);

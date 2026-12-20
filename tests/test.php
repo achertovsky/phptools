@@ -1,15 +1,20 @@
 <?php
-$failure = strpos( 'something','weird',0,null);
 
-class Bar {
-    public function foo($bool = false) {
+$failure = strpos('something', 'weird', 0, null);
+
+class Bar
+{
+    public function foo($bool = false)
+    {
     }
 }
 
-class Fo {
+class Fo
+{
 }
 
-class breaksPsr12 {
+class breaksPsr12
+{
 }
 
 
