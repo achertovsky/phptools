@@ -1,6 +1,6 @@
 {
     "name": "achertovsky/phptools",
-    "version": "0.8.8",
+    "version": "1.0.0",
     "license": "MIT",
     "type": "library",
     "require": {

@@ -171,11 +171,25 @@ function launchToolWithReportingIssues(
     string $commandLaunch,
     Config $config
 ): int {
-    exec(
+    $process = proc_open(
         $commandLaunch,
-        $output,
-        $statusCode
+        [
+            1 => ['pipe', 'w'],
+            2 => ['pipe', 'w'],
+        ],
+        $pipes
     );
+
+    $output = [];
+
+    if (is_resource($process)) {
+        while ($line = fgets($pipes[1])) {
+            $output[] = $line;
+            echo $line;
+        }
+    }
+
+    $statusCode = proc_close($process);
     if ($statusCode !== SUCCESS) {
         writeLine(
             $toolTitle,
